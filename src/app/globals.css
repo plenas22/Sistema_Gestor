@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+/* ========================================== */
+/* TCL SEMP - Logistics Management System     */
+/* Light theme + dark sidebar                  */
+/* ========================================== */
+
+@theme inline {
+  --color-background: #f8fafc;
+  --color-foreground: #0f172a;
+  --color-card: #ffffff;
+  --color-card-foreground: #1e293b;
+  --color-muted: #f1f5f9;
+  --color-muted-foreground: #64748b;
+  --color-border: #e2e8f0;
+  --color-input: #e2e8f0;
+  --color-ring: #10b981;
+  --color-sidebar: #0f172a;
+  --color-sidebar-foreground: #e2e8f0;
+
+  /* Brand colors */
+  --color-brand-primary: #10b981;
+  --color-brand-secondary: #f97316;
+  --color-brand-accent: #3b82f6;
+
+  /* Status colors */
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
+  --color-info: #3b82f6;
+  --color-purple: #a855f7;
+
+  /* Table headers */
+  --color-inbound-header: #d1fae5;
+  --color-outbound-header: #fed7aa;
+  --color-row-warning: #fef3c7;
+
+  /* Font */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ---- Base ---- */
+body {
+  font-family: var(--font-sans);
+  background: var(--color-background);
+  color: var(--color-foreground);
+  overflow: hidden;
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* ---- Alert Ticker Animation ---- */
+@keyframes ticker {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-ticker {
+  animation: ticker 30s linear infinite;
+}
+
+/* ---- Spin slow ---- */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
+
+/* ---- Row Warning ---- */
+.row-warning {
+  background-color: var(--color-row-warning) !important;
+  border-left: 3px solid var(--color-warning);
+}
+
+/* ---- KPI Card Glow ---- */
+.kpi-glow {
+  box-shadow: 0 0 20px -5px var(--glow-color, rgba(16, 185, 129, 0.15));
+}
+
+/* ---- Table ---- */
+.table-inbound thead th {
+  background-color: var(--color-inbound-header);
+}
+
+.table-outbound thead th {
+  background-color: var(--color-outbound-header);
+}
+
+/* ---- PDF Print Mode ---- */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+.pdf-mode {
+  background: white !important;
+  color: black !important;
+  padding: 20px;
+}
+
+.pdf-mode table {
+  font-size: 10px;
+  border-collapse: collapse;
+}
+
+.pdf-mode th,
+.pdf-mode td {
+  border: 1px solid #e2e8f0;
+  padding: 4px 8px;
+}
+
+/* ---- Transitions ---- */
+.transition-width {
+  transition: width 0.3s ease;
+}

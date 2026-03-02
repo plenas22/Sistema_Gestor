@@ -1,0 +1,23 @@
+
+> logistica-temp@0.1.0 build
+> next build
+
+Ôû▓ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 12.6s
+  Running TypeScript ...
+Failed to compile.
+
+./src/lib/mockData.ts:77:82
+Type error: Object literal may only specify known properties, and 'expedido' does not exist in type 'OutboundRecord'.
+
+  75 |         horaInicio1: '08:10', horaFim1: '10:00', tempoGasto1: 110, conferente2: 'Ana Costa',
+  76 |         horaInicio2: '10:10', horaFim2: '11:30', tempoGasto2: 80, sla: 190,
+> 77 |         statusSLA: SLAStatus.FORA, statusChegadaPAF: 'No Prazo', observacao: '', expedido: true, idn: 'IDN-001',
+     |                                                                                  ^
+  78 |     },
+  79 |     {
+  80 |         id: '2', numero: 2, numeroTransporte: 'DT-2025-002', transportadora: 'Log├¡stica Express',
+Next.js build worker exited with code: 1 and signal: null

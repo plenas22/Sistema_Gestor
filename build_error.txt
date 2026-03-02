@@ -1,0 +1,23 @@
+
+> logistica-temp@0.1.0 build
+> next build
+
+Ôû▓ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local
+
+  Creating an optimized production build ...
+Ô£ô Compiled successfully in 11.7s
+  Running TypeScript ...
+Failed to compile.
+
+./src/app/dash-expedicao/page.tsx:36:42
+Type error: This comparison appears to be unintentional because the types 'SLAStatus' and '"Dentro do SLA"' have no overlap.
+
+  34 |     const comSLA = data.filter(r => r.tempoGasto1 > 0);
+  35 |     const slaPercentage = comSLA.length > 0
+> 36 |         ? Math.round((comSLA.filter(r => r.statusSLA === 'Dentro do SLA').length / comSLA.length) * 100)
+     |                                          ^
+  37 |         : 0;
+  38 |     const tempoMedio = comSLA.length > 0
+  39 |         ? Math.round(comSLA.reduce((s, r) => s + r.tempoGasto1 + r.tempoGasto2, 0) / comSLA.length)
+Next.js build worker exited with code: 1 and signal: null
