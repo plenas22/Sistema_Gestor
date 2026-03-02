@@ -232,7 +232,7 @@ export async function POST(req: NextRequest) {
                 r.status_sla || '',
                 r.status_chegada_paf || '',
                 r.observacao || '',
-                r.ocorrencia_texto || ''
+                r.ocorrencia_texto || r.status_ocorrencia || r.status_ocorrencias || r.ocorrencias || ''
             ]);
         });
 
