@@ -70,12 +70,27 @@ export async function POST(req: NextRequest) {
         const { period } = await req.json();
 
         // 0. Read SMTP config
+        console.log('--- DEBUG BACKUP SMTP ---');
+        console.log('SMTP_HOST:', process.env.SMTP_HOST);
+        console.log('SMTP_PORT:', process.env.SMTP_PORT);
+        console.log('SMTP_USER:', process.env.SMTP_USER ? 'Configurado' : 'MISSING');
+        console.log('SMTP_PASS:', process.env.SMTP_PASS ? 'Configurado' : 'MISSING');
+        console.log('-------------------------');
+
         const SMTP_HOST = process.env.SMTP_HOST || 'smtp.gmail.com';
         const SMTP_PORT = Number(process.env.SMTP_PORT) || 587;
         const SMTP_USER = process.env.SMTP_USER;
         const SMTP_PASS = process.env.SMTP_PASS;
 
-        // 1. Calculate Date Range
+        if (!SMTP_USER || !SMTP_PASS) {
+            console.error('SMTP Error: Configuração incompleta:', {
+                user: !!SMTP_USER,
+                pass: !!SMTP_PASS
+            });
+            return NextResponse.json({
+                message: `SMTP não configurado. (USER: ${SMTP_USER ? 'OK' : 'Faltando'}, PASS: ${SMTP_PASS ? 'OK' : 'Faltando'})`
+            }, { status: 500 });
+        }
         const now = new Date();
         let startDate: Date;
         let endDate: Date;
