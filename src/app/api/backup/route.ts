@@ -105,7 +105,7 @@ export async function POST(req: NextRequest) {
 
         const { data: outbound, error: outError } = await supabase
             .from('outbound_items')
-            .select('*')
+            .select('*, ocorrencia_texto')
             .or(`created_at.gte.${startISO},data_prog.gte.${startISO}`)
             .order('created_at', { ascending: true });
 
@@ -232,7 +232,7 @@ export async function POST(req: NextRequest) {
                 r.status_sla || '',
                 r.status_chegada_paf || '',
                 r.observacao || '',
-                r.ocorrencia_texto || r.status_ocorrencias || r.ocorrencias || r.status_ocorrencia || r.ocorrencia || ''
+                r.ocorrencia_texto || ''
             ]);
         });
 
